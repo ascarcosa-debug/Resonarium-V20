@@ -1,7 +1,7 @@
 /* Morf · service worker. Guarda la app para usarla sin conexión.
    Al cambiar de versión, sube el número de CACHE y se limpian las copias viejas. */
-const CACHE='morf-v21';
-const ARCHIVOS=['./','index.html','manifest.webmanifest','privacy.html','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png'];
+const CACHE='morf-v22';
+const ARCHIVOS=['./','index.html','manifest.webmanifest','privacy.html','terminos.html','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARCHIVOS)))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('morf-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

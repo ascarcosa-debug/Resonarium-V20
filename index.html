@@ -110,6 +110,14 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 #au{width:100%;max-height:30vh;background:#000;border-radius:10px}#au.ao{height:44px}#plist{max-height:22vh;overflow:auto}#ora{font-size:var(--fo)}#ora button,#ora select,#ora input[type=text]{font-size:calc(var(--fo) - 2px)}#ora .tb button{font-size:calc(var(--fo)*.77)}#map{font-size:var(--fm)}#map button,#map select,#map input[type=text]{font-size:calc(var(--fm) - 2px)}#map .tb button{font-size:calc(var(--fm)*.77)}
 #ora button,#ora select,#ora input[type=text]{font-size:calc(var(--fo) - 2px)!important}#ora .tb button,#ora .tb select{font-size:calc(var(--fo)*.78)!important;padding:.22em .55em!important}#map button,#map select,#map input[type=text]{font-size:calc(var(--fm) - 2px)!important}#map .tb button,#map .tb select{font-size:calc(var(--fm)*.78)!important;padding:.22em .55em!important}
+#morfack{position:fixed;inset:0;z-index:60;background:rgba(3,4,10,.95);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px calc(env(safe-area-inset-bottom,0px) + 14px);box-sizing:border-box}
+#morfack[hidden]{display:none!important}
+#morfack .box{max-width:560px;width:100%;background:rgba(12,14,26,.98);border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.5;font-size:15px;box-sizing:border-box}
+#morfack h2{margin:0 0 6px;font-size:19px;color:var(--acc)}
+#morfack h3{margin:12px 0 2px;font-size:15px}
+#morfack p{margin:2px 0}
+#morfack label{display:flex;gap:8px;align-items:center;margin-top:14px}
+#morfack a{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -195,6 +203,17 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
 <div class="row"><span>Letra Oramics</span><input id="fo" type="range" min="10" max="26" step="1" value="15"><output>15</output></div>
 <div class="row"><span>Letra mapeo</span><input id="fm" type="range" min="10" max="26" step="1" value="15"><output>15</output></div>
 <div class="row"><span>Opacidad</span><input id="pop" type="range" min="0.3" max="1" step="0.02" value="0.92"><output>0.92</output></div></details>
+<details><summary>Mis datos y copia de seguridad</summary>
+<p class="note">Tus escenas, paletas y ajustes se guardan solo en este dispositivo. Guarda una copia por si borras la app o cambias de equipo.</p>
+<div class="chips"><button id="mdexp">Guardar copia en mi dispositivo</button><button id="mdimp">Restaurar una copia</button><input type="file" id="mdfile" accept=".json,application/json" hidden></div>
+<div class="chips"><button id="mdpng">Guardar imagen</button><button id="mdrec" aria-pressed="false">Grabar clip (sin sonido)</button></div>
+<p class="note" id="mdst">Revisando…</p>
+<div class="chips"><button id="mdper">Proteger mis datos en el sistema</button></div>
+</details><details><summary>Avisos y seguridad</summary>
+<div class="chips"><button id="mfsf" aria-pressed="false">Modo seguro: menos destellos</button><button id="mfav">Ver avisos de nuevo</button></div>
+<p class="note">El modo seguro suaviza los cambios bruscos de luz. Ayuda, pero no es una garantía médica.</p>
+<div class="chips"><a href="privacy.html" target="_blank" rel="noopener">Política de privacidad</a><a href="terminos.html" target="_blank" rel="noopener">Términos de uso</a></div>
+</details>
 <details><summary>Biblioteca de escenas y canciones</summary>
 <div class="chips"><input id="libname" placeholder="Nombre de la escena" maxlength="24"><button id="libsave">Guardar escena</button></div>
 <div class="chips"><button id="liblink" aria-pressed="true">Vincular la canción cargada</button><button id="libauto" aria-pressed="true">Aplicar al reconocer</button></div>
@@ -411,6 +430,21 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
 
 
 
+<div id="morfack" role="dialog" aria-modal="true" aria-labelledby="mfti" hidden><div class="box">
+<h2 id="mfti">Antes de empezar</h2>
+<p>Cuatro cosas que conviene saber sobre Morf.</p>
+<h3>Luces y movimiento</h3>
+<p>Las imágenes cambian rápido y pueden tener destellos. Si tienes epilepsia fotosensible o eres sensible a las luces intermitentes, activa el modo seguro o no uses la app. Si sientes mareo o malestar, detente. El modo seguro reduce los destellos, pero no garantiza que desaparezcan.</p>
+<h3>Volumen y frecuencias</h3>
+<p>El generador, Oramics y el afinador producen tonos. Baja el volumen antes de empezar y cuida los agudos fuertes con audífonos: pueden dañar el oído o las bocinas.</p>
+<h3>Tus datos</h3>
+<p>Lo que guardas (escenas, paletas, dibujos, ajustes) vive solo en este dispositivo. Si borras los datos de la app, cambias de equipo o el sistema libera espacio, se pierde. Guarda una copia en Ajustes, Mis datos.</p>
+<h3>Presentaciones en vivo</h3>
+<p>Morf se ofrece tal cual, sin garantías. Según el dispositivo puede ir lenta o cerrarse. Pruébala antes de usarla frente a público.</p>
+<label><input type="checkbox" id="mfsafe"> Activar el modo seguro (menos destellos)</label>
+<div class="chips"><button id="mfok">Entendido, continuar</button></div>
+<p class="note"><a href="privacy.html" target="_blank" rel="noopener">Privacidad</a> · <a href="terminos.html" target="_blank" rel="noopener">Términos de uso</a></p>
+</div></div>
 <script>
 const $=s=>document.querySelector(s);let cv=$('#cv'),cx=cv.getContext('2d');const MC=cv,MX=cx;
 const P={om:'w',nc:'#ffffff',ne:0,ib:0,pk:0,scene:'k',shape:'c',mv:'r',pal:0,seg:8,speed:1,inten:1,gain:1.2,q:.75,eco:false};
@@ -1065,7 +1099,7 @@ $('#mhide').onclick=()=>mpn.hidden=true;
 $('#mopen').onclick=()=>{$('#sheet').hidden=true;$('#menu').setAttribute('aria-pressed',false);$('#ora').hidden=true;mpn.hidden=false;if(!MAP.on)$('#mpon').click()};
 
 /* Sin conexión y actualizaciones */
-const APP_VERSION='Morf v21 · 2026-12-04';let OFFREADY=false;
+const APP_VERSION='Morf v22 · 2026-12-04';let OFFREADY=false;
 function offSet(t){$('#offst').textContent=t}
 function offTxt(){return 'Versión '+APP_VERSION+' · '+(navigator.onLine?'en línea':'sin conexión')+(OFFREADY?' · modo sin conexión listo ✔':'')}
 async function offInit(){
@@ -1314,7 +1348,7 @@ const RZ=(()=>{const K='rzbridge';let S={on:false,name:'resonarium',token:'',ori
  const OKO=x=>typeof x==='string'&&/^(https:\/\/[^\/\s*]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(x);S.origins=(Array.isArray(S.origins)?S.origins:[]).filter(OKO);let RLT=0,RLN=0;
  try{if(new URLSearchParams(location.search).get('bridge')==='1')S.on=true}catch(e){}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify({on:S.on,name:S.name,token:S.token,origins:S.origins}))}catch(e){}};let bc=null;
- const manifest={rz:1,app:'morf',version:21,events:['hello','state','note','level'],commands:['ping','getState','setScene','toggleScene','setPalette','note','setFreq','setExt']};
+ const manifest={rz:1,app:'morf',version:22,events:['hello','state','note','level'],commands:['ping','getState','setScene','toggleScene','setPalette','note','setFreq','setExt']};
  const ext={get:k=>{try{return JSON.parse(localStorage.getItem('rzext.'+k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('rzext.'+k,JSON.stringify(v))}catch(e){}}};
  function emit(m){if(!S.on)return;m.rz=1;m.app=manifest.app;try{bc&&bc.postMessage(m)}catch(e){}
   const to=S.origins.length?S.origins:[location.origin];[window.parent,window.opener].forEach(w=>{if(w&&w!==window)to.forEach(o=>{try{w.postMessage(m,o)}catch(e){}})})}
@@ -1482,6 +1516,62 @@ function grainPost(){if(GRN<=0||P.eco)return;const w=MC.width,h=MC.height;if(!GR
   if(pts.size>=2&&base){e.stopImmediatePropagation();const[a,b]=[...pts.values()];setW(base.w*Math.hypot(a[0]-b[0],a[1]-b[1])/base.d)}},true);
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2){if(base){try{localStorage.setItem('rzmini',String(Math.round(W)))}catch(err){}}base=null}};
  st.addEventListener('pointerup',up,true);st.addEventListener('pointercancel',up,true)}
+
+/* ===== Morf v22: avisos, copia de seguridad, imagen, clip y modo seguro ===== */
+const MORF=(()=>{
+ const AV='1',lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+ const say=t=>{aviso(t);clearTimeout(say.t);say.t=setTimeout(()=>aviso(''),3600)};
+ const SAFE={on:lsGet('morf.safe')==='1'};
+ /* modo seguro: mezcla cada cuadro con el anterior (constante de tiempo ~170 ms), así los cambios bruscos de luz se suavizan */
+ const SF=document.createElement('canvas'),sfx=SF.getContext('2d');
+ {const _r=render;render=function(t,dt){if(SAFE.on)P.ib=Math.min(P.ib,.5);_r(t,dt);
+  if(!SAFE.on){if(SF.width){SF.width=SF.height=0}return}
+  const w=MC.width,h=MC.height;
+  if(SF.width!==w||SF.height!==h){SF.width=w;SF.height=h;sfx.drawImage(MC,0,0);return}
+  const a=1-Math.exp(-Math.min(100,Math.max(1,dt))/170);
+  MX.globalCompositeOperation='source-over';MX.globalAlpha=1-a;MX.drawImage(SF,0,0);MX.globalAlpha=1;
+  sfx.globalCompositeOperation='copy';sfx.drawImage(MC,0,0)}}
+ const setSafe=v=>{SAFE.on=!!v;lsSet('morf.safe',v?'1':'0');$('#mfsf').setAttribute('aria-pressed',!!v)};
+ $('#mfsf').setAttribute('aria-pressed',SAFE.on);$('#mfsf').onclick=()=>{setSafe(!SAFE.on);say(SAFE.on?'Modo seguro activado':'Modo seguro apagado')};
+ /* aviso inicial */
+ const ack=$('#morfack');
+ const showAck=()=>{$('#mfsafe').checked=SAFE.on;ack.hidden=false;setTimeout(()=>{try{$('#mfok').focus()}catch(e){}},50)};
+ $('#mfok').onclick=()=>{setSafe($('#mfsafe').checked);lsSet('morf.ack',AV);ack.hidden=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(()=>info())}catch(e){}};
+ $('#mfav').onclick=()=>{$('#p7').hidden=true;showAck()};
+ if(lsGet('morf.ack')!==AV)showAck();
+ /* copia de seguridad */
+ const FIJAS=new Set(['vui','vg','vlib','vcfg','vdev','vfn','vm','vmm','vmn','vn','vo','vp','vb','morf.safe']);
+ const OK=k=>typeof k==='string'&&(FIJAS.has(k)||/^rz(bl|bat|def|or|vm|cal|mini)$/.test(k)||/^rzext\.[A-Za-z0-9_.-]{1,40}$/.test(k));
+ const dlb=(blob,name)=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+ const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())};
+ function datos(){const d={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(OK(k))d[k]=localStorage.getItem(k)}}catch(e){}return{app:'morf',format:1,version:APP_VERSION,created:new Date().toISOString(),data:d}}
+ $('#mdexp').onclick=()=>{const c=datos(),n=Object.keys(c.data).length;dlb(new Blob([JSON.stringify(c)],{type:'application/json'}),'morf-copia-'+stamp()+'.json');lsSet('morf.lastbk',String(Date.now()));say('Copia guardada ('+n+' elementos)');info()};
+ $('#mdimp').onclick=()=>{$('#mdfile').value='';$('#mdfile').click()};
+ $('#mdfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  if(f.size>8e6){say('Ese archivo es demasiado grande para ser una copia de Morf');return}
+  let j;try{j=JSON.parse(await f.text())}catch(x){say('No pude leer ese archivo');return}
+  if(!j||j.app!=='morf'||j.format!==1||typeof j.data!=='object'||j.data===null||Array.isArray(j.data)){say('Ese archivo no es una copia de Morf');return}
+  const ks=Object.keys(j.data).filter(k=>OK(k)&&typeof j.data[k]==='string'&&j.data[k].length<=2e6);
+  if(!ks.length){say('La copia no trae datos que Morf pueda usar');return}
+  if(!confirm('Esto reemplaza tus escenas, paletas y ajustes actuales por los de la copia ('+ks.length+' elementos). ¿Continuar?'))return;
+  let n=0;ks.forEach(k=>{if(lsSet(k,j.data[k]))n++});say('Copia restaurada ('+n+'). Recargando…');setTimeout(()=>location.reload(),1000)};
+ /* imagen y clip */
+ $('#mdpng').onclick=()=>{try{MC.toBlob(b=>{if(b){dlb(b,'morf-'+stamp()+'.png');say('Imagen guardada')}else say('No pude guardar la imagen')},'image/png')}catch(e){say('No pude guardar la imagen')}};
+ let REC=null,RCH=[],RTM=0,RT0=0;const rb=$('#mdrec');
+ rb.onclick=()=>{if(REC){REC.stop();return}
+  if(!window.MediaRecorder||!MC.captureStream){say('Este navegador no puede grabar clips');return}
+  const mt=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!mt){say('Este navegador no puede grabar clips');return}
+  try{REC=new MediaRecorder(MC.captureStream(30),{mimeType:mt,videoBitsPerSecond:5e6})}catch(e){REC=null;say('No pude empezar a grabar');return}
+  RCH=[];REC.ondataavailable=e=>{if(e.data&&e.data.size)RCH.push(e.data)};
+  REC.onstop=()=>{clearInterval(RTM);const b=new Blob(RCH,{type:'video/webm'});RCH=[];REC=null;rb.textContent='Grabar clip (sin sonido)';rb.setAttribute('aria-pressed',false);if(b.size){dlb(b,'morf-'+stamp()+'.webm');say('Clip guardado')}else say('El clip quedó vacío')};
+  REC.start(1000);RT0=Date.now();rb.setAttribute('aria-pressed',true);rb.textContent='Detener (0:00)';
+  RTM=setInterval(()=>{const s=Math.floor((Date.now()-RT0)/1000);rb.textContent='Detener ('+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+')';if(s>=300&&REC)REC.stop()},500)};
+ /* almacenamiento */
+ async function info(){let t='';try{const st=navigator.storage,p=st&&st.persisted?await st.persisted():null,e=st&&st.estimate?await st.estimate():null,b=+lsGet('morf.lastbk');
+  t=(b?'Última copia: '+new Date(b).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})+'. ':'Todavía no has guardado una copia. ')+(p===true?'El sistema protege tus datos. ':'El sistema podría borrarlos si necesita espacio. ')+(e&&e.usage!=null?'Ocupan '+(e.usage/1048576).toFixed(1)+' MB.':'')}catch(x){t='No pude consultar el almacenamiento.'}$('#mdst').textContent=t}
+ $('#mdper').onclick=async()=>{try{const ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false;say(ok?'Listo: tus datos quedan protegidos':'El sistema no lo concedió. Guarda una copia por seguridad')}catch(e){say('No se pudo pedir')}info()};
+ info();
+ return{SAFE,showAck,datos}})();
 </script>
 </body>
 </html>
