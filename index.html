@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#05060d">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#07080f;--ink:#e9ecf5;--mut:#8f98b3;--line:#262b48;--acc:#7fd1ae;--panel:rgba(12,14,26,.92);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07080f;--ink:#e9ecf5}}
@@ -110,14 +110,26 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 #au{width:100%;max-height:30vh;background:#000;border-radius:10px}#au.ao{height:44px}#plist{max-height:22vh;overflow:auto}#ora{font-size:var(--fo)}#ora button,#ora select,#ora input[type=text]{font-size:calc(var(--fo) - 2px)}#ora .tb button{font-size:calc(var(--fo)*.77)}#map{font-size:var(--fm)}#map button,#map select,#map input[type=text]{font-size:calc(var(--fm) - 2px)}#map .tb button{font-size:calc(var(--fm)*.77)}
 #ora button,#ora select,#ora input[type=text]{font-size:calc(var(--fo) - 2px)!important}#ora .tb button,#ora .tb select{font-size:calc(var(--fo)*.78)!important;padding:.22em .55em!important}#map button,#map select,#map input[type=text]{font-size:calc(var(--fm) - 2px)!important}#map .tb button,#map .tb select{font-size:calc(var(--fm)*.78)!important;padding:.22em .55em!important}
-#morfack{position:fixed;inset:0;z-index:60;background:rgba(3,4,10,.95);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px calc(env(safe-area-inset-bottom,0px) + 14px);box-sizing:border-box}
-#morfack[hidden]{display:none!important}
-#morfack .box{max-width:560px;width:100%;background:rgba(12,14,26,.98);border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.5;font-size:15px;box-sizing:border-box}
-#morfack h2{margin:0 0 6px;font-size:19px;color:var(--acc)}
-#morfack h3{margin:12px 0 2px;font-size:15px}
-#morfack p{margin:2px 0}
-#morfack label{display:flex;gap:8px;align-items:center;margin-top:14px}
-#morfack a{color:var(--acc)}
+/* ventanas de Morf */
+.mfov{position:fixed;inset:0;z-index:60;background:rgba(3,4,10,.95);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px calc(env(safe-area-inset-bottom,0px) + 14px);box-sizing:border-box}
+#morfack[hidden],#mfmaster[hidden],#morfcover[hidden]{display:none!important}
+#morfack .box,#mfmaster .box{max-width:560px;width:100%;background:rgba(12,14,26,.98);border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.5;font-size:15px;box-sizing:border-box}
+#morfack h2,#mfmaster h2{margin:0 0 6px;font-size:19px;color:var(--acc)}
+#morfack h3,#mfmaster h3{margin:12px 0 2px;font-size:15px}
+#morfack p,#mfmaster p{margin:2px 0}
+#morfack label,#mfmaster label{display:flex;gap:8px;align-items:center;margin-top:14px}
+#morfack a,#mfmaster a{color:var(--acc)}
+.mfov input[type=password],.mfov input[type=text],.mfov input[type=number],.mfov select,.mfov textarea{width:100%;box-sizing:border-box;margin:4px 0;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b0d16;color:var(--ink);font:inherit}
+.mfov textarea{font:12px/1.4 monospace}
+#mfmaster .row{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;align-items:center;margin:6px 0}
+#mfmaster .cod{font:12px/1.4 monospace;word-break:break-all;background:#0b0d16;border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0}
+#morfcover{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#morfcover img{max-width:100%;max-height:100%;object-fit:contain}
+#ora button{padding:calc(5px*var(--bo,1)) calc(8px*var(--bo,1))}
+#ora .tb button,#ora .tb select{padding:calc(.22em*var(--bo,1)) calc(.55em*var(--bo,1))!important}
+#map button{padding:calc(5px*var(--bm,1)) calc(8px*var(--bm,1))}
+#map .tb button,#map .tb select{padding:calc(.22em*var(--bm,1)) calc(.55em*var(--bm,1))!important}
+body.ovfx #cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:3;mix-blend-mode:screen;opacity:var(--vo,.7);pointer-events:none}
 </style>
 </head>
 <body>
@@ -198,10 +210,12 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
     <div class="chips"><button data-q="0.5">Baja</button><button data-q="0.75" class="on">Media</button><button data-q="1">Alta</button></div>
     <div class="chips"><button id="eco" aria-pressed="false">Ahorro de batería (30 fps)</button><button id="autoq" aria-pressed="true">Calidad automática</button></div>
     <p class="note" id="fps">Midiendo…</p><div class="chips" style="display:none"></div>
-  </details><details><summary>Tamaño de letra y opacidad</summary>
+  </details><details><summary>Tamaño de letra, botones y opacidad</summary>
 <div class="row"><span>Letra</span><input id="fsz" type="range" min="12" max="22" step="1" value="15"><output>15</output></div>
 <div class="row"><span>Letra Oramics</span><input id="fo" type="range" min="10" max="26" step="1" value="15"><output>15</output></div>
 <div class="row"><span>Letra mapeo</span><input id="fm" type="range" min="10" max="26" step="1" value="15"><output>15</output></div>
+<div class="row"><span>Botones Oramics</span><input id="bo" type="range" min="0.7" max="1.8" step="0.05" value="1"><output>1</output></div>
+<div class="row"><span>Botones mapeo</span><input id="bm" type="range" min="0.7" max="1.8" step="0.05" value="1"><output>1</output></div>
 <div class="row"><span>Opacidad</span><input id="pop" type="range" min="0.3" max="1" step="0.02" value="0.92"><output>0.92</output></div></details>
 <details><summary>Mis datos y copia de seguridad</summary>
 <p class="note">Tus escenas, paletas y ajustes se guardan solo en este dispositivo. Guarda una copia por si borras la app o cambias de equipo.</p>
@@ -209,7 +223,13 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
 <div class="chips"><button id="mdpng">Guardar imagen</button><button id="mdrec" aria-pressed="false">Grabar clip (sin sonido)</button></div>
 <p class="note" id="mdst">Revisando…</p>
 <div class="chips"><button id="mdper">Proteger mis datos en el sistema</button></div>
-</details><details><summary>Avisos y seguridad</summary>
+</details><details><summary>Licencia y códigos</summary>
+<p class="note" id="lcst">Sin código.</p>
+<div class="chips"><input id="lccod" type="text" placeholder="Pega aquí tu código" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="lcgo">Canjear</button></div>
+<div class="chips"><button id="lcrm">Quitar el código guardado</button></div>
+<p class="note">Por ahora Morf no bloquea nada: los códigos quedan registrados para cuando se active la venta. Un código de descuento se aplica donde compres Morf; uno de acceso la abre sin costo por el tiempo que indique. Con la tienda de Google Play se usan los códigos de Google.</p>
+</details><details id="cmdet" hidden><summary>Control maestro</summary><p class="note" id="cmst"></p><div class="chips"><button id="cmopen">Abrir control maestro</button></div></details>
+<details><summary>Avisos y seguridad</summary>
 <div class="chips"><button id="mfsf" aria-pressed="false">Modo seguro: menos destellos</button><button id="mfav">Ver avisos de nuevo</button></div>
 <p class="note">El modo seguro suaviza los cambios bruscos de luz. Ayuda, pero no es una garantía médica.</p>
 <div class="chips"><a href="privacy.html" target="_blank" rel="noopener">Política de privacidad</a><a href="terminos.html" target="_blank" rel="noopener">Términos de uso</a></div>
@@ -265,7 +285,8 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
 <div class="vsel"><span class="note">Pantalla grande</span><button data-vb="fx" class="on">Efectos</button><button data-vb="video">Video</button></div>
 <div class="vsel"><span class="note">Ventana flotante</span><button data-vf="fx" class="on">Efectos</button><button data-vf="video">Video</button></div>
 <div class="chips"><button id="plfl" aria-pressed="false">Abrir ventana flotante</button><button id="plsw">Intercambiar</button></div>
-<div class="chips"><button id="plfxv" aria-pressed="false">Aplicar efectos al video</button></div>
+<div class="chips"><button id="plfxv" aria-pressed="false">Aplicar efectos al video</button><button id="vmov" aria-pressed="true">Efectos sobre el video</button></div>
+<div class="row"><span>Opacidad de los efectos</span><input id="vmoo" type="range" min="0.1" max="1" step="0.05" value="0.7"><output>0.7</output></div>
 <p class="note" id="vmn"></p>
 <div class="chips"><button id="pldef" aria-pressed="false">Reproductor predeterminado</button></div>
 <p class="note" id="pldefn"></p>
@@ -295,7 +316,7 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
 <h3>3. Efectos y capas</h3>
 <p><b>Básico:</b> toca un efecto para activarlo o quitarlo. Con varios activos, cada uno es una capa. Elige la capa en edición y ajusta opacidad, centro, tamaño, mezcla y paleta.</p>
 <p><b>Técnico:</b> la mezcla decide cómo se combina una capa con las de abajo: Suma aclara, Pantalla aclara con suavidad, Superponer aumenta contraste, Diferencia invierte donde se cruzan y Normal tapa. Al mover el centro o reducir el tamaño, la capa se repite en espejo para llenar siempre la pantalla.</p>
-<p><b>Glitch y Estiramiento sobre video:</b> si hay una imagen o video cargado, estos dos efectos lo alteran. Con Material activo trabajan sobre él (Material deja de verse solo y se ve a través de ellos; se cambia en Ajustes &gt; Calidad visual). "Aplicar efectos al video", en el reproductor, usa como imagen el video que estás reproduciendo. <b>Estiramiento</b> convierte filas de píxeles en líneas verticales blancas y suma destellos de puntos blancos donde hay brillo (técnica conocida como estiramiento de píxeles, o pixel stretch).</p>
+<p><b>Glitch y Estiramiento sobre video:</b> si hay una imagen o video cargado, estos dos efectos lo alteran. Con Material activo trabajan sobre él (Material deja de verse solo y se ve a través de ellos; se cambia en Ajustes &gt; Calidad visual y rendimiento). "Aplicar efectos al video", en el reproductor, usa como imagen el video que estás reproduciendo. <b>Estiramiento</b> convierte filas de píxeles en líneas verticales blancas y suma destellos de puntos blancos donde hay brillo (técnica conocida como estiramiento de píxeles, o pixel stretch).</p>
 
 <h3>4. Color</h3>
 <p><b>Parámetros del efecto:</b> velocidad, intensidad y simetrías de la capa en edición, y opciones propias (forma y movimiento del caleidoscopio, modos del osciloscopio, fragmentos del fluido). Aquí también subes una imagen o video como fuente.</p>
@@ -348,8 +369,8 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
 <li><b>Qué se ve en cada pantalla:</b> en el reproductor eliges qué muestra la pantalla grande y qué muestra la ventana flotante, efectos o video. "Intercambiar" los alterna. Solo una de las dos puede mostrar el video, y si el archivo es solo audio las dos muestran efectos.</li>
 <li><b>Audífonos:</b> los botones de tus audífonos, con cable o Bluetooth, controlan el reproductor (pausa, siguiente y anterior). El volumen es el del sistema. La pantalla de bloqueo muestra título y carátula; si el mp3 no trae carátula, usa una imagen de los visuales.</li>
 <li>El <b>reproductor</b> tiene su propio botón (círculo con una nota). Con la pantalla apagada sigue sonando y lo controlas desde la pantalla de bloqueo. Si activas "Reproductor predeterminado", la app abre directo en él.</li>
-<li>En <b>Ajustes &gt; Calidad visual</b> también cambias el detalle de los efectos, el grano fino y el suavizado al escalar.</li>
-<li>El brillo extra (bloom) se quita siempre en modo eco. En <b>Ajustes &gt; Calidad visual</b> eliges si también se quita cuando la app baja la calidad por lentitud y cuando hay silencio.</li>
+<li>En <b>Ajustes &gt; Calidad visual y rendimiento</b> también cambias el detalle de los efectos, el grano fino y el suavizado al escalar.</li>
+<li>El brillo extra (bloom) se quita siempre en modo eco. En <b>Ajustes &gt; Calidad visual y rendimiento</b> eliges si también se quita cuando la app baja la calidad por lentitud y cuando hay silencio.</li>
 </ul>
 
 <h3>13. Si algo no funciona</h3>
@@ -430,7 +451,33 @@ body.nm .ui,body.nm .pn,body.nm #guide{display:none!important}
 
 
 
-<div id="morfack" role="dialog" aria-modal="true" aria-labelledby="mfti" hidden><div class="box">
+<div id="morfcover" hidden><img id="mfcimg" alt=""></div>
+<div id="mfmaster" class="mfov" role="dialog" aria-modal="true" aria-labelledby="cmti" hidden><div class="box">
+<h2 id="cmti">Control maestro</h2>
+<div id="cmreg" hidden>
+<p>Registra la contraseña maestra de esta copia de Morf. Protege la clave con la que firmas los códigos. Necesita al menos 12 caracteres.</p>
+<input id="cmp1" type="password" placeholder="Contraseña maestra" autocomplete="new-password"><input id="cmp2" type="password" placeholder="Repite la contraseña" autocomplete="new-password">
+<div class="chips"><button id="cmregb">Registrar contraseña</button><button id="cmrest">Restaurar desde un respaldo</button><input type="file" id="cmfile" accept=".json,application/json" hidden></div>
+<p class="note">Si la olvidas no hay forma de recuperarla. Anótala en un lugar seguro.</p></div>
+<div id="cmlock" hidden><input id="cmp0" type="password" placeholder="Contraseña maestra" autocomplete="current-password"><div class="chips"><button id="cmin">Entrar</button></div></div>
+<div id="cmok" hidden>
+<h3>Generar códigos</h3>
+<div class="row"><span>Tipo</span><select id="cmt"><option value="1">Descuento (%)</option><option value="2">Acceso por días</option><option value="3">Acceso permanente</option></select></div>
+<div class="row"><span id="cmvl">Porcentaje</span><input id="cmv" type="number" min="1" max="100" value="20"></div>
+<div class="row"><span>Se puede canjear hasta</span><select id="cme"><option value="0">Sin fecha límite</option><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="365">1 año</option></select></div>
+<div class="row"><span>Etiqueta</span><input id="cmn" type="text" maxlength="24" placeholder="Ej. alumnos grupo A"></div>
+<div class="row"><span>Cantidad</span><input id="cmq" type="number" min="1" max="20" value="1"></div>
+<div class="chips"><button id="cmgen">Generar</button></div><div id="cmout"></div>
+<h3>Códigos emitidos</h3><p class="note" id="cmcnt"></p><div class="chips"><button id="cmexp">Descargar lista (CSV)</button></div>
+<p class="note">Un código no se puede revocar: solo caduca. Cada persona puede compartirlo; Morf solo recuerda cuáles canjeó en su propio dispositivo.</p>
+<h3>Clave pública</h3><p class="note">Para que los códigos funcionen en otras copias de Morf, pega esta línea en el código de la app (constante LIC_PUB) antes de publicarla.</p>
+<textarea id="cmpub" readonly rows="3"></textarea><div class="chips"><button id="cmcp">Copiar</button></div>
+<h3>Clave maestra</h3><div class="chips"><button id="cmbk">Descargar respaldo cifrado</button><button id="cmchg">Cambiar contraseña</button><button id="cmdel">Borrar clave</button></div>
+<div id="cmchgbox" hidden><input id="cmn1" type="password" placeholder="Contraseña nueva" autocomplete="new-password"><input id="cmn2" type="password" placeholder="Repite la contraseña nueva" autocomplete="new-password"><div class="chips"><button id="cmchgok">Guardar contraseña nueva</button></div></div>
+</div>
+<p class="note" id="cmmsg"></p><div class="chips"><button id="cmclose">Cerrar</button></div>
+</div></div>
+<div id="morfack" class="mfov" role="dialog" aria-modal="true" aria-labelledby="mfti" hidden><div class="box">
 <h2 id="mfti">Antes de empezar</h2>
 <p>Cuatro cosas que conviene saber sobre Morf.</p>
 <h3>Luces y movimiento</h3>
@@ -864,17 +911,17 @@ const lava=(t,dt)=>glfx('cel',FCEL,dt,0),iso=(t,dt)=>glfx('cel',FCEL,dt,1),glt=(
 
 const SCN={x:est,i:iso,g:glt,v:lava,k:kal,s:flow,f:fire,m:mat,n:neb,u:fluid,p:psy,c:chl,l:las,b:oob,h:sch,o:osc};
 const NAMES={k:'Caleidoscopio',s:'Humo',f:'Fuego',m:'Material',n:'Nebulosa',u:'Fluido',p:'Psicodelia',c:'Chladni',l:'Láser',b:'No newtoniano',h:'Schlieren',o:'Osciloscopio',g:'Glitch',v:'Lava',i:'Isolíneas',x:'Estiramiento'};
-const LY={},LC={},SPC=[];let ORDER=['k'],SEL='k',PICK=false,DR=null;
+const lkey=(k,p)=>(p!=null&&p>=0)?k+'~'+p:k;let FRN=0;const LY={},LC={},SPC=[];let ORDER=['k'],SEL='k',PICK=false,DR=null;
 Object.keys(SCN).forEach(k=>LY[k]={sp:1,i:1,g:8,op:1,x:.5,y:.5,z:1,bl:'screen',pal:-1});LY.g.g=LY.v.g=LY.i.g=2;LY.x.g=4;
 let MAP={on:false,edit:true,s:[]};try{MAP.s=JSON.parse(localStorage.getItem('vm')||'[]')}catch(e){}
 const saveM=()=>{try{localStorage.setItem('vm',JSON.stringify(MAP.s))}catch(e){}};
 function spsFor(i){return SPC[i]||(SPC[i]=PALS[i].c.map(sprite))}
-function runLayer(k,t,dt){const L=LY[k];let c=LC[k];if(!c){const e=document.createElement('canvas');c=LC[k]={c:e,x:e.getContext('2d')}}
- const sc=Math.min(1,(RES[k]||1)*DETM)*LSF,W=Math.max(2,Math.round(MC.width*sc)),H=Math.max(2,Math.round(MC.height*sc));if(c.c.width!==W||c.c.height!==H){c.c.width=W;c.c.height=H}
- const sv=[P.speed,P.inten,P.seg,P.custom,SP];cv=c.c;cx=c.x;P.speed=L.sp*(REV?-1:1);P.inten=L.i*(1+P.ib*1.2+PULSE*.8);P.seg=Math.min(24,L.g+SYMUP);if(GEN)gmodLayer();if(L.pal>=0&&PALS[L.pal]){P.custom=PALS[L.pal].c;SP=spsFor(L.pal)}
- try{SCN[k](t,dt)}finally{cv=MC;cx=MX;[P.speed,P.inten,P.seg,P.custom,SP]=sv}}
-function render(t,dt){let act=MAP.on?[...new Set(MAP.s.map(s=>s.src))]:ORDER;const w=MC.width,h=MC.height;HIDEM=ALTM&&act.includes('m')&&act.some(k=>k==='g'||k==='x');if(HIDEM)act=[...act].sort((a,b)=>(b==='m')-(a==='m'));
- LSF=act.length<=2?1:act.length<=4?.8:.65;mdTick(dt);gmTick();if(!FRZ)for(const k of act)if(MAP.on||LY[k].op>.02)runLayer(k,t,dt);
+function runLayer(k,t,dt){const kb=k[0],po=k.length>2?+k.slice(2):-1,L=LY[kb];let c=LC[k];if(!c){const e=document.createElement('canvas');c=LC[k]={c:e,x:e.getContext('2d')}}
+ const sc=Math.min(1,(RES[kb]||1)*DETM)*LSF,W=Math.max(2,Math.round(MC.width*sc)),H=Math.max(2,Math.round(MC.height*sc));if(c.c.width!==W||c.c.height!==H){c.c.width=W;c.c.height=H}
+ const sv=[P.speed,P.inten,P.seg,P.custom,SP];cv=c.c;cx=c.x;P.speed=L.sp*(REV?-1:1);P.inten=L.i*(1+P.ib*1.2+PULSE*.8);P.seg=Math.min(24,L.g+SYMUP);if(GEN)gmodLayer();{const pi=po>=0?po:L.pal;if(pi>=0&&PALS[pi]){P.custom=PALS[pi].c;SP=spsFor(pi)}}
+ try{SCN[kb](t,dt)}finally{cv=MC;cx=MX;[P.speed,P.inten,P.seg,P.custom,SP]=sv}}
+function render(t,dt){let act=MAP.on?[...new Set(MAP.s.flatMap(s=>[lkey(s.src,s.pal),...(s.ex||[]).map(e=>lkey(e.src,e.pal))]))].slice(0,16):ORDER;const w=MC.width,h=MC.height,AB=act.map(k=>k[0]);HIDEM=ALTM&&AB.includes('m')&&AB.some(k=>k==='g'||k==='x');if(HIDEM)act=[...act].sort((a,b)=>(b[0]==='m')-(a[0]==='m'));const CNT={};if(MAP.on){act.forEach(k=>CNT[k[0]]=(CNT[k[0]]||0)+1);if((FRN=(FRN+1)%180)===0)for(const k in LC)if(k.length>2&&!act.includes(k))delete LC[k]}
+ LSF=act.length<=2?1:act.length<=4?.8:.65;mdTick(dt);gmTick();if(!FRZ)for(const k of act)if(MAP.on||LY[k].op>.02)runLayer(k,t,MAP.on?dt/(CNT[k[0]]||1):dt);
  MX.globalCompositeOperation='source-over';MX.globalAlpha=1;bgFill(w,h);
  if(MAP.on)mapDraw(w,h);else act.forEach((k,i)=>{if(HIDEM&&k==='m')return;const L=LY[k],z=L.z;MX.globalCompositeOperation=L.bl;MX.globalAlpha=L.op;if(LC[k])tileDraw(LC[k].c,t,L,w,h)});
  MX.globalCompositeOperation='source-over';MX.globalAlpha=1;post(w,h)}
@@ -898,15 +945,21 @@ function tri(img,s0,s1,s2,d0,d1,d2){const[x0,y0]=s0,[x1,y1]=s1,[x2,y2]=s2,D=x0*(
  const a=(u0*(y1-y2)+u1*(y2-y0)+u2*(y0-y1))/D,b=(v0*(y1-y2)+v1*(y2-y0)+v2*(y0-y1))/D,c=(u0*(x2-x1)+u1*(x0-x2)+u2*(x1-x0))/D,d=(v0*(x2-x1)+v1*(x0-x2)+v2*(x1-x0))/D,e=(u0*(x1*y2-x2*y1)+u1*(x2*y0-x0*y2)+u2*(x0*y1-x1*y0))/D,f=(v0*(x1*y2-x2*y1)+v1*(x2*y0-x0*y2)+v2*(x0*y1-x1*y0))/D;
  const gx=(u0+u1+u2)/3,gy=(v0+v1+v2)/3;MX.save();MX.beginPath();[d0,d1,d2].forEach((q,i)=>{const l=Math.hypot(q[0]-gx,q[1]-gy)||1,x=q[0]+(q[0]-gx)/l*.8,y=q[1]+(q[1]-gy)/l*.8;i?MX.lineTo(x,y):MX.moveTo(x,y)});MX.closePath();MX.clip();MX.setTransform(a,b,c,d,e,f);MX.drawImage(img,0,0);MX.restore()}
 function mapDraw(w,h){const edit=MAP.edit&&!document.body.classList.contains('nm'),ds=w/Math.max(1,MC.clientWidth);
- for(const s of MAP.s){const c=LC[s.src];if(!c)continue;const img=c.c,Q=s.p.map(q=>[q[0]*w,q[1]*h]);MX.globalAlpha=s.op*mapGate(s);MX.globalCompositeOperation='source-over';
+ for(const s of MAP.s){const Q=s.p.map(q=>[q[0]*w,q[1]*h]),LST=[{src:s.src,pal:s.pal,op:1,bl:'source-over'},...(s.ex||[])];for(const it of LST){const c=LC[lkey(it.src,it.pal)];if(!c)continue;const img=c.c;MX.globalAlpha=s.op*mapGate(s)*(it.op==null?1:it.op);MX.globalCompositeOperation=it.bl||'source-over';
   if(s.t==='q'){const N=4,pt=(u,v)=>lerp(lerp(Q[0],Q[1],u),lerp(Q[3],Q[2],u),v),S=(u,v)=>[u*img.width,v*img.height];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,v0=j/N,v1=(j+1)/N;tri(img,S(u0,v0),S(u1,v0),S(u1,v1),pt(u0,v0),pt(u1,v0),pt(u1,v1));tri(img,S(u0,v0),S(u1,v1),S(u0,v1),pt(u0,v0),pt(u1,v1),pt(u0,v1))}}
   else if(s.t==='t')tri(img,[img.width/2,0],[img.width,img.height],[0,img.height],Q[0],Q[1],Q[2]);
-  else{const xs=Q.map(q=>q[0]),ys=Q.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys);MX.save();MX.beginPath();Q.forEach((q,i)=>i?MX.lineTo(q[0],q[1]):MX.moveTo(q[0],q[1]));MX.closePath();MX.clip();MX.drawImage(img,x0,y0,Math.max(...xs)-x0,Math.max(...ys)-y0);MX.restore()}}
- MX.globalAlpha=1;if(edit){MX.lineWidth=2*ds;MX.font=12*ds*UI.fm/15+'px system-ui';MX.textAlign='center';for(const s of MAP.s){MX.strokeStyle='#7fd1ae';MX.beginPath();s.p.forEach((q,i)=>i?MX.lineTo(q[0]*w,q[1]*h):MX.moveTo(q[0]*w,q[1]*h));MX.closePath();MX.stroke();s.p.forEach((q,i)=>{MX.fillStyle='#07080f';MX.beginPath();MX.arc(q[0]*w,q[1]*h,13*ds,0,7);MX.fill();MX.stroke();MX.fillStyle='#e9ecf5';MX.fillText(i+1,q[0]*w,q[1]*h+4*ds)})}}}
+  else{const xs=Q.map(q=>q[0]),ys=Q.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys);MX.save();MX.beginPath();Q.forEach((q,i)=>i?MX.lineTo(q[0],q[1]):MX.moveTo(q[0],q[1]));MX.closePath();MX.clip();MX.drawImage(img,x0,y0,Math.max(...xs)-x0,Math.max(...ys)-y0);MX.restore()}}}
+ MX.globalAlpha=1;MX.globalCompositeOperation='source-over';if(edit){MX.lineWidth=2*ds;MX.font=12*ds*UI.fm/15+'px system-ui';MX.textAlign='center';for(const s of MAP.s){MX.strokeStyle='#7fd1ae';MX.beginPath();s.p.forEach((q,i)=>i?MX.lineTo(q[0]*w,q[1]*h):MX.moveTo(q[0]*w,q[1]*h));MX.closePath();MX.stroke();s.p.forEach((q,i)=>{MX.fillStyle='#07080f';MX.beginPath();MX.arc(q[0]*w,q[1]*h,13*ds,0,7);MX.fill();MX.stroke();MX.fillStyle='#e9ecf5';MX.fillText(i+1,q[0]*w,q[1]*h+4*ds)})}}}
 function addS(t){if(MAP.s.length>=12)return;const n=MAP.s.length,o=(n%8)*.025,pts=t==='t'?[[.5,.25+o],[.72+o,.7],[.28+o,.7]]:t==='p'?[0,1,2,3,4,5].map(i=>[.5+o+.2*Math.cos(i*1.047),.5+o+.2*Math.sin(i*1.047)]):[[.3+o,.3+o],[.7+o,.3+o],[.7+o,.7+o],[.3+o,.7+o]];MAP.s.push({n:'Superficie '+(n+1),t,p:pts,src:SEL,op:1});saveM();renderMS();ui()}
 function renderMS(){const el=$('#mslist');el.innerHTML='';MAP.s.forEach((s,si)=>{const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='1fr 1.2fr auto';const sp=document.createElement('span');sp.textContent=s.n;const se=document.createElement('select');Object.keys(NAMES).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=NAMES[k];se.append(o)});se.value=s.src;se.onchange=()=>{s.src=se.value;saveM();ui()};const x=document.createElement('button');x.textContent='Quitar';x.onclick=()=>{MAP.s.splice(si,1);saveM();renderMS();ui()};d.append(sp,se,x);el.append(d);
- const o=document.createElement('div');o.className='row';o.style.gridTemplateColumns='auto 1fr auto';const lb=document.createElement('span');lb.textContent='Opacidad';const r=document.createElement('input');r.type='range';r.min=0;r.max=1;r.step=.05;r.value=s.op;r.oninput=()=>s.op=+r.value;r.onchange=saveM;o.append(lb,r);
- if(s.t==='p'){const pl=document.createElement('button');pl.textContent='+ punto';pl.onclick=()=>{s.p.splice(1,0,lerp(s.p[0],s.p[1],.5));saveM()};o.append(pl)}else o.append(document.createElement('i'));el.append(o)})}
+ const o=document.createElement('div');o.className='row';o.style.gridTemplateColumns='auto 1fr auto';const lb=document.createElement('span');lb.textContent='Opacidad';const r=document.createElement('input');r.type='range';r.min=0;r.max=1;r.step=.05;r.value=s.op;r.oninput=()=>s.op=+r.value;r.onchange=saveM;o.dataset.op=si;o.append(lb,r);
+ if(s.t==='p'){const pl=document.createElement('button');pl.textContent='+ punto';pl.onclick=()=>{s.p.splice(1,0,lerp(s.p[0],s.p[1],.5));saveM()};o.append(pl)}else o.append(document.createElement('i'));el.append(o);
+  const mk=(opts,cur,cb)=>{const q=document.createElement('select');opts.forEach(([v,t])=>{const e=document.createElement('option');e.value=v;e.textContent=t;q.append(e)});q.value=String(cur);q.onchange=()=>cb(q.value);return q};
+  const palO=[['-1','Color del efecto'],...PALS.map((p,i)=>[String(i),p.n])],fxO=Object.keys(NAMES).map(k=>[k,NAMES[k]]),blO=[['screen','Pantalla'],['lighter','Sumar'],['source-over','Encima']];
+  const co=document.createElement('div');co.className='row';co.style.gridTemplateColumns='auto 1fr auto';const cl=document.createElement('span');cl.textContent='Color';
+  const cs=mk(palO,s.pal==null?-1:s.pal,v=>{s.pal=+v;saveM()}),ad=document.createElement('button');ad.textContent='+ efecto';ad.disabled=(s.ex||[]).length>=3;ad.onclick=()=>{(s.ex=s.ex||[]).push({src:s.src==='k'?'f':'k',pal:-1,op:1,bl:'screen'});saveM();renderMS()};co.append(cl,cs,ad);el.append(co);
+  (s.ex||[]).forEach((e,ei)=>{const r2=document.createElement('div');r2.className='row';r2.style.gridTemplateColumns='1fr 1fr 1fr auto';const rm=document.createElement('button');rm.textContent='×';rm.setAttribute('aria-label','Quitar este efecto');rm.onclick=()=>{s.ex.splice(ei,1);saveM();renderMS()};
+   r2.append(mk(fxO,e.src,v=>{e.src=v;saveM()}),mk(palO,e.pal==null?-1:e.pal,v=>{e.pal=+v;saveM()}),mk(blO,e.bl||'screen',v=>{e.bl=v;saveM()}),rm);el.append(r2)})})}
 $('#mpon').onclick=e=>{MAP.on=!MAP.on;e.target.setAttribute('aria-pressed',MAP.on);if(MAP.on&&!MAP.s.length)addS('q');ui()};
 $('#mped').onclick=e=>{MAP.edit=!MAP.edit;e.target.setAttribute('aria-pressed',MAP.edit)};
 document.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>addS(b.dataset.ms));
@@ -1099,7 +1152,7 @@ $('#mhide').onclick=()=>mpn.hidden=true;
 $('#mopen').onclick=()=>{$('#sheet').hidden=true;$('#menu').setAttribute('aria-pressed',false);$('#ora').hidden=true;mpn.hidden=false;if(!MAP.on)$('#mpon').click()};
 
 /* Sin conexión y actualizaciones */
-const APP_VERSION='Morf v22 · 2026-12-04';let OFFREADY=false;
+const APP_VERSION='Morf v23 · 2026-12-04';let OFFREADY=false;
 function offSet(t){$('#offst').textContent=t}
 function offTxt(){return 'Versión '+APP_VERSION+' · '+(navigator.onLine?'en línea':'sin conexión')+(OFFREADY?' · modo sin conexión listo ✔':'')}
 async function offInit(){
@@ -1171,9 +1224,9 @@ setInterval(colorBtn,400);colorBtn();
 setInterval(()=>{$('#indpip').hidden=!(PIP||PIPV);$('#indproj').hidden=!document.body.classList.contains('proj');document.body.classList.toggle('hp',!!(PIP||PIPV)||document.body.classList.contains('proj'))},300);
 $('#indpip').onclick=()=>{try{document.exitPictureInPicture()}catch(e){}};$('#indproj').onclick=()=>$('#proj').click();
 /* Tamaño de letra y opacidad */
-const UI={fs:15,po:.92,fo:15,fm:15};try{Object.assign(UI,JSON.parse(localStorage.getItem('vui')||'{}'))}catch(e){}
-function uiApply(){const r=document.documentElement.style;r.setProperty('--fs',UI.fs+'px');r.setProperty('--po',UI.po);r.setProperty('--fo',UI.fo+'px');r.setProperty('--fm',UI.fm+'px');$('#fo').value=UI.fo;$('#fo').nextElementSibling.textContent=UI.fo;$('#fm').value=UI.fm;$('#fm').nextElementSibling.textContent=UI.fm;$('#fsz').value=UI.fs;$('#fsz').nextElementSibling.textContent=UI.fs;$('#pop').value=UI.po;$('#pop').nextElementSibling.textContent=UI.po;try{localStorage.setItem('vui',JSON.stringify(UI))}catch(e){}}
-$('#fsz').oninput=e=>{UI.fs=+e.target.value;uiApply()};$('#fo').oninput=e=>{UI.fo=+e.target.value;uiApply()};$('#fm').oninput=e=>{UI.fm=+e.target.value;uiApply()};$('#pop').oninput=e=>{UI.po=+e.target.value;uiApply()};uiApply();
+const UI={fs:15,po:.92,fo:15,fm:15,bo:1,bm:1};try{Object.assign(UI,JSON.parse(localStorage.getItem('vui')||'{}'))}catch(e){}
+function uiApply(){const r=document.documentElement.style;r.setProperty('--fs',UI.fs+'px');r.setProperty('--po',UI.po);r.setProperty('--fo',UI.fo+'px');r.setProperty('--fm',UI.fm+'px');r.setProperty('--bo',UI.bo);r.setProperty('--bm',UI.bm);$('#bo').value=UI.bo;$('#bo').nextElementSibling.textContent=UI.bo;$('#bm').value=UI.bm;$('#bm').nextElementSibling.textContent=UI.bm;$('#fo').value=UI.fo;$('#fo').nextElementSibling.textContent=UI.fo;$('#fm').value=UI.fm;$('#fm').nextElementSibling.textContent=UI.fm;$('#fsz').value=UI.fs;$('#fsz').nextElementSibling.textContent=UI.fs;$('#pop').value=UI.po;$('#pop').nextElementSibling.textContent=UI.po;try{localStorage.setItem('vui',JSON.stringify(UI))}catch(e){}}
+$('#fsz').oninput=e=>{UI.fs=+e.target.value;uiApply()};$('#fo').oninput=e=>{UI.fo=+e.target.value;uiApply()};$('#fm').oninput=e=>{UI.fm=+e.target.value;uiApply()};$('#bo').oninput=e=>{UI.bo=+e.target.value;uiApply()};$('#bm').oninput=e=>{UI.bm=+e.target.value;uiApply()};$('#pop').oninput=e=>{UI.po=+e.target.value;uiApply()};uiApply();
 $('#guideBtn').onclick=()=>{$('#guide').hidden=!$('#guide').hidden};$('#gclose').onclick=()=>$('#guide').hidden=true;
 
 /* ===== Audio: perfiles, Bluetooth, retardo y salida ===== */
@@ -1200,7 +1253,7 @@ function mapEnv(k){MAP.s.forEach(s=>{if(s.e==null)s.e=MAPN.mode==='o'?1:0;s.e+=(
 function mapNote(c,vel,on){if(MAPL!==null&&on){if(MAP.s[MAPL]){MAP.s[MAPL].note=c;saveM()}MAPL=null;renderMS();return}
  MAP.s.forEach((s,i)=>{const nt=MAPN.mode==='a'?NAUTO+i:MAPN.mode==='m'?s.note:null;if(nt===c)s.g=on?Math.max(.35,vel):0})}
 const _rms=renderMS;renderMS=function(){_rms();const el=$('#mslist');[...el.children].forEach(r=>r.dataset.r='1');
- for(let si=MAP.s.length-1;si>=0;si--){const s=MAP.s[si],o=el.children[si*2+1];if(!o)continue;const r=document.createElement('div');r.className='row';r.style.gridTemplateColumns='auto 1fr auto';const lb=document.createElement('span');lb.textContent='Nota';const tx=document.createElement('span');tx.style.color='var(--mut)';
+ for(let si=MAP.s.length-1;si>=0;si--){const s=MAP.s[si],o=el.querySelector('[data-op="'+si+'"]');if(!o)continue;const r=document.createElement('div');r.className='row';r.style.gridTemplateColumns='auto 1fr auto';const lb=document.createElement('span');lb.textContent='Nota';const tx=document.createElement('span');tx.style.color='var(--mut)';
   tx.textContent=MAPN.mode==='a'?mname(NAUTO+si):MAPN.mode==='m'?(MAPL===si?'toca una nota…':s.note==null?'sin nota':mname(s.note)):'apagado';r.append(lb,tx);
   if(MAPN.mode==='m'){const b=document.createElement('button');b.textContent=MAPL===si?'Cancelar':'Aprender';b.onclick=()=>{MAPL=MAPL===si?null:si;renderMS()};r.append(b)}else r.append(document.createElement('i'));o.after(r)}};
 document.querySelectorAll('[data-mn]').forEach(b=>{b.classList.toggle('on',b.dataset.mn===MAPN.mode);b.onclick=()=>{MAPN.mode=b.dataset.mn;MAPL=null;try{localStorage.setItem('vmn',MAPN.mode)}catch(e){}MAP.s.forEach(s=>{s.e=MAPN.mode==='o'?1:0;s.g=0});document.querySelectorAll('[data-mn]').forEach(x=>x.classList.toggle('on',x===b));renderMS()}});
@@ -1348,7 +1401,7 @@ const RZ=(()=>{const K='rzbridge';let S={on:false,name:'resonarium',token:'',ori
  const OKO=x=>typeof x==='string'&&/^(https:\/\/[^\/\s*]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(x);S.origins=(Array.isArray(S.origins)?S.origins:[]).filter(OKO);let RLT=0,RLN=0;
  try{if(new URLSearchParams(location.search).get('bridge')==='1')S.on=true}catch(e){}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify({on:S.on,name:S.name,token:S.token,origins:S.origins}))}catch(e){}};let bc=null;
- const manifest={rz:1,app:'morf',version:22,events:['hello','state','note','level'],commands:['ping','getState','setScene','toggleScene','setPalette','note','setFreq','setExt']};
+ const manifest={rz:1,app:'morf',version:23,events:['hello','state','note','level'],commands:['ping','getState','setScene','toggleScene','setPalette','note','setFreq','setExt']};
  const ext={get:k=>{try{return JSON.parse(localStorage.getItem('rzext.'+k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('rzext.'+k,JSON.stringify(v))}catch(e){}}};
  function emit(m){if(!S.on)return;m.rz=1;m.app=manifest.app;try{bc&&bc.postMessage(m)}catch(e){}
   const to=S.origins.length?S.origins:[location.origin];[window.parent,window.opener].forEach(w=>{if(w&&w!==window)to.forEach(o=>{try{w.postMessage(m,o)}catch(e){}})})}
@@ -1384,7 +1437,7 @@ function bloomPost(){if(!BLM.on||BLM.k<=0||P.eco||(BLM.nq&&AQD)||(BLM.ns&&SIL))r
  MX.save();MX.globalCompositeOperation='lighter';MX.globalAlpha=Math.min(1,BLM.k*(1+(bands.b||0)*.8));MX.imageSmoothingEnabled=true;MX.drawImage(c,0,0,w,h);MX.restore()}
 {const _r=render;render=function(t,dt){_r(t,dt);bloomPost()}}
 {const pb=document.querySelector('#p7 .pb');if(pb){const d=document.createElement('details');
- d.innerHTML='<summary>Calidad visual</summary><div class="chips"><button id="blon" aria-pressed="'+BLM.on+'">Brillo (bloom)</button></div><div class="chips"><button id="blnq" aria-pressed="'+BLM.nq+'">Quitar brillo si la app baja la calidad</button><button id="blns" aria-pressed="'+BLM.ns+'">Quitar brillo en silencio</button></div><div class="chips"><input id="blk" type="range" min="0" max="1" step="0.05" value="'+BLM.k+'"></div><p class="note">Suma un resplandor a toda la imagen y mezcla mejor los efectos apilados. Si la tablet va lenta, apágalo. En modo eco el brillo se quita siempre; las otras dos situaciones las eliges tú.</p>'+CALX;pb.append(d);
+ d.innerHTML='<summary>Calidad visual y rendimiento</summary><div class="chips"><button id="blon" aria-pressed="'+BLM.on+'">Brillo (bloom)</button></div><div class="chips"><button id="blnq" aria-pressed="'+BLM.nq+'">Quitar brillo si la app baja la calidad</button><button id="blns" aria-pressed="'+BLM.ns+'">Quitar brillo en silencio</button></div><div class="chips"><input id="blk" type="range" min="0" max="1" step="0.05" value="'+BLM.k+'"></div><p class="note">Suma un resplandor a toda la imagen y mezcla mejor los efectos apilados. Si la tablet va lenta, apágalo. En modo eco el brillo se quita siempre; las otras dos situaciones las eliges tú.</p>'+CALX;{const rd=[...pb.querySelectorAll('details')].find(x=>{const m=x.querySelector('summary');return m&&m.textContent==='Rendimiento'});if(rd){const kids=[...rd.children].filter(c=>c.tagName!=='SUMMARY');const sm=d.querySelector('summary');kids.reverse().forEach(c=>sm.after(c));rd.replaceWith(d)}else pb.append(d)}
  const sv=()=>{try{localStorage.setItem('rzbl',JSON.stringify({on:BLM.on,k:BLM.k,nq:BLM.nq,ns:BLM.ns}))}catch(e){}};
  d.querySelector('#blon').onclick=e=>{BLM.on=!BLM.on;e.target.setAttribute('aria-pressed',BLM.on);sv()};d.querySelector('#blk').oninput=e=>{BLM.k=+e.target.value;sv()};
  d.querySelector('#blnq').onclick=e=>{BLM.nq=!BLM.nq;e.target.setAttribute('aria-pressed',BLM.nq);sv()};d.querySelector('#blns').onclick=e=>{BLM.ns=!BLM.ns;e.target.setAttribute('aria-pressed',BLM.ns);sv()};
@@ -1441,10 +1494,10 @@ function msMeta(f){try{navigator.mediaSession.metadata=new MediaMetadata({title:
  fill()}
 
 /* ===== Reproductor: pantallas, ventana flotante, audífonos y carátula (v19) ===== */
-let PIPV=false;const VM={big:'fx',fl:'fx'};try{Object.assign(VM,JSON.parse(localStorage.getItem('rzvm')||'{}'))}catch(e){}
+let PIPV=false;const VM={big:'fx',fl:'fx',ov:true,oo:.7};try{Object.assign(VM,JSON.parse(localStorage.getItem('rzvm')||'{}'))}catch(e){}
 const hasVid=()=>$('#au').videoWidth>0;
 function vmSave(){try{localStorage.setItem('rzvm',JSON.stringify(VM))}catch(e){}}
-function applyView(){const a=$('#au');FXV=!!VM.fxv&&hasVid();const big=VM.big==='video'&&hasVid()&&!FXV;document.body.classList.toggle('bigv',big);a.controls=!big;VONLY=big&&!PIP;
+function applyView(){const a=$('#au');FXV=!!VM.fxv&&hasVid();const big=VM.big==='video'&&hasVid()&&!FXV;document.body.classList.toggle('bigv',big);a.controls=!big;VONLY=big&&!PIP&&VM.ov===false;
  document.querySelectorAll('[data-vb]').forEach(b=>b.classList.toggle('on',b.dataset.vb===VM.big));
  document.querySelectorAll('[data-vf]').forEach(b=>b.classList.toggle('on',b.dataset.vf===VM.fl));
  $('#plfxv').setAttribute('aria-pressed',!!VM.fxv);const o=!!(PIP||PIPV);$('#pip').setAttribute('aria-pressed',o);$('#plfl').setAttribute('aria-pressed',o);$('#plfl').textContent=o?'Cerrar ventana flotante':'Abrir ventana flotante';
@@ -1459,6 +1512,8 @@ pv.addEventListener('leavepictureinpicture',()=>setTimeout(applyView,0));
 document.querySelectorAll('[data-vb]').forEach(b=>b.onclick=()=>{const pf=VM.fl;VM.big=b.dataset.vb;if(VM.big==='video'&&VM.fl==='video')VM.fl='fx';vmSave();applyView();if(pf!==VM.fl)reopenPip()});
 document.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{const pf=VM.fl;VM.fl=b.dataset.vf;if(VM.fl==='video'&&VM.big==='video')VM.big='fx';vmSave();applyView();if(pf!==VM.fl)reopenPip()});
 $('#plfxv').onclick=()=>{VM.fxv=!VM.fxv;vmSave();applyView();if(VM.fxv&&hasVid()&&!['m','g','x','k'].some(k=>ORDER.includes(k)))document.querySelector('[data-s="m"]').click()};
+{const _av=applyView;applyView=function(){_av();$('#vmov').setAttribute('aria-pressed',VM.ov!==false);$('#vmoo').value=VM.oo;$('#vmoo').nextElementSibling.textContent=VM.oo;document.documentElement.style.setProperty('--vo',VM.oo);document.body.classList.toggle('ovfx',document.body.classList.contains('bigv')&&VM.ov!==false)}}
+$('#vmov').onclick=()=>{VM.ov=VM.ov===false;vmSave();applyView()};$('#vmoo').oninput=e=>{VM.oo=+e.target.value;vmSave();applyView()};
 $('#plsw').onclick=()=>{const t=VM.big;VM.big=VM.fl;VM.fl=t;vmSave();applyView();if(t!==VM.big)reopenPip()};
 $('#pip').onclick=togglePip;$('#plfl').onclick=togglePip;
 $('#au').addEventListener('loadedmetadata',applyView);$('#au').addEventListener('emptied',applyView);applyView();
@@ -1536,11 +1591,19 @@ const MORF=(()=>{
  /* aviso inicial */
  const ack=$('#morfack');
  const showAck=()=>{$('#mfsafe').checked=SAFE.on;ack.hidden=false;setTimeout(()=>{try{$('#mfok').focus()}catch(e){}},50)};
- $('#mfok').onclick=()=>{setSafe($('#mfsafe').checked);lsSet('morf.ack',AV);ack.hidden=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(()=>info())}catch(e){}};
+ $('#mfok').onclick=()=>{setSafe($('#mfsafe').checked);ack.hidden=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(()=>info())}catch(e){}};
  $('#mfav').onclick=()=>{$('#p7').hidden=true;showAck()};
- if(lsGet('morf.ack')!==AV)showAck();
+ /* portada (opcional): si hay imágenes en portada.json se muestran primero; el aviso sale siempre después, en cada apertura */
+ async function arranque(){let cfg=null;try{const r=await fetch('portada.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}
+  const im=cfg&&Array.isArray(cfg.imagenes)?cfg.imagenes.filter(x=>typeof x==='string'&&/^[A-Za-z0-9_\-.\/]{1,80}\.(png|jpe?g|webp|gif|svg)$/i.test(x)&&x.indexOf('..')<0).slice(0,8):[];
+  if(!im.length){showAck();return}
+  const cv0=$('#morfcover'),ig=$('#mfcimg'),seg=Math.min(10,Math.max(2,+(cfg&&cfg.segundos)||4));let i=0,tm=0;
+  const fin=()=>{clearTimeout(tm);cv0.hidden=true;showAck()};
+  const paso=()=>{if(i>=im.length){fin();return}ig.src=im[i++];tm=setTimeout(paso,seg*1000)};
+  cv0.onclick=()=>{clearTimeout(tm);paso()};cv0.hidden=false;paso()}
+ arranque();
  /* copia de seguridad */
- const FIJAS=new Set(['vui','vg','vlib','vcfg','vdev','vfn','vm','vmm','vmn','vn','vo','vp','vb','morf.safe']);
+ const FIJAS=new Set(['morf.lic','morf.rd','vui','vg','vlib','vcfg','vdev','vfn','vm','vmm','vmn','vn','vo','vp','vb','morf.safe']);
  const OK=k=>typeof k==='string'&&(FIJAS.has(k)||/^rz(bl|bat|def|or|vm|cal|mini)$/.test(k)||/^rzext\.[A-Za-z0-9_.-]{1,40}$/.test(k));
  const dlb=(blob,name)=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
  const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())};
@@ -1571,7 +1634,93 @@ const MORF=(()=>{
   t=(b?'Última copia: '+new Date(b).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})+'. ':'Todavía no has guardado una copia. ')+(p===true?'El sistema protege tus datos. ':'El sistema podría borrarlos si necesita espacio. ')+(e&&e.usage!=null?'Ocupan '+(e.usage/1048576).toFixed(1)+' MB.':'')}catch(x){t='No pude consultar el almacenamiento.'}$('#mdst').textContent=t}
  $('#mdper').onclick=async()=>{try{const ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false;say(ok?'Listo: tus datos quedan protegidos':'El sistema no lo concedió. Guarda una copia por seguridad')}catch(e){say('No se pudo pedir')}info()};
  info();
- return{SAFE,showAck,datos}})();
+
+ /* ===== licencia y control maestro: códigos firmados (ECDSA P-256), sin servidor ===== */
+ const LIC_PUB=null;/* pega aquí la clave pública que muestra el control maestro */
+ const EPO=Date.UTC(2026,0,1),DAY=864e5,A32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+ const b64=u=>{let t='';for(const x of u)t+=String.fromCharCode(x);return btoa(t)},ub64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+ const b32e=u=>{let bits=0,v=0,o='';for(const b of u){v=(v<<8)|b;bits+=8;while(bits>=5){o+=A32[(v>>(bits-5))&31];bits-=5}v&=(1<<bits)-1}if(bits)o+=A32[(v<<(5-bits))&31];return o};
+ const b32d=t=>{t=t.toUpperCase().replace(/^\s*MORF[-\s_]*/,'').replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');const o=[];let bits=0,v=0;for(const ch of t){const i=A32.indexOf(ch);if(i<0)return null;v=(v<<5)|i;bits+=5;if(bits>=8){o.push((v>>(bits-8))&255);bits-=8}v&=(1<<bits)-1}return Uint8Array.from(o)};
+ const dia=ms=>Math.floor((ms-EPO)/DAY),fecha=ms=>new Date(ms).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
+ const sub=()=>window.crypto&&crypto.subtle;
+ const getMk=()=>{try{return JSON.parse(lsGet('morf.mk'))}catch(e){return null}};
+ async function pubKey(){let j=LIC_PUB;if(!j){const m=getMk();j=m&&m.pub}if(!j)return null;return crypto.subtle.importKey('jwk',j,{name:'ECDSA',namedCurve:'P-256'},false,['verify'])}
+ async function verCodigo(txt){
+  const u=b32d(String(txt||''));if(!u||u.length!==75||u[0]!==1)return{ok:false,m:'Ese código no es válido.'};
+  if(!sub())return{ok:false,m:'Esta función necesita una conexión segura (https).'};
+  const k=await pubKey();if(!k)return{ok:false,m:'Esta copia de Morf no tiene la clave para verificar códigos.'};
+  let ok=false;try{ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,u.slice(11),u.slice(0,11))}catch(e){}
+  if(!ok)return{ok:false,m:'Ese código no es válido.'};
+  const t=u[1],v=(u[2]<<8)|u[3],e=(u[4]<<8)|u[5],id=b64(u.slice(6,11));
+  if(e>0&&dia(Date.now())>e)return{ok:false,m:'Ese código caducó el '+fecha(EPO+e*DAY)+'.'};
+  return{ok:true,t,v,e,id}}
+ const getLic=()=>{try{return JSON.parse(lsGet('morf.lic'))}catch(e){return null}};
+ const rdList=()=>{try{const a=JSON.parse(lsGet('morf.rd'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+ function estadoLic(){const l=getLic();if(!l)return{txt:'Sin código.',acceso:false};
+  if(l.t===1)return{txt:'Código de descuento del '+l.v+'% registrado. Úsalo al comprar Morf.',acceso:false};
+  if(l.t===3)return{txt:'Acceso permanente registrado.',acceso:true};
+  const fin=l.at+l.v*DAY;return Date.now()<fin?{txt:'Acceso registrado hasta el '+fecha(fin)+'.',acceso:true}:{txt:'El acceso por días terminó el '+fecha(fin)+'.',acceso:false}}
+ const pintaLic=()=>{$('#lcst').textContent=estadoLic().txt};
+ async function canjear(txt){const r=await verCodigo(txt);if(!r.ok){say(r.m);return}
+  if(rdList().includes(r.id)){say('Ya canjeaste ese código en este dispositivo.');return}
+  lsSet('morf.lic',JSON.stringify({t:r.t,v:r.v,e:r.e,id:r.id,at:Date.now()}));lsSet('morf.rd',JSON.stringify([...rdList(),r.id].slice(-200)));pintaLic();say('Código aceptado');$('#lccod').value=''}
+ $('#lcgo').onclick=()=>canjear($('#lccod').value);
+ $('#lcrm').onclick=()=>{if(!getLic()){say('No hay código guardado');return}if(!confirm('¿Quitar el código guardado en este dispositivo?'))return;try{localStorage.removeItem('morf.lic')}catch(e){}pintaLic();say('Código quitado')};
+ pintaLic();
+ try{const q=new URLSearchParams(location.search).get('codigo');if(q){$('#lccod').value=q;canjear(q);history.replaceState(null,'',location.pathname)}}catch(e){}
+ /* control maestro */
+ const MK={raw:null,priv:null,tm:0},mmsg=t=>{$('#cmmsg').textContent=t||''};
+ const cmEl=$('#mfmaster');
+ const cmVer=()=>{const hay=!!getMk();$('#cmst').textContent=hay?'Clave maestra registrada en este dispositivo.':'Todavía no hay clave maestra.';$('#cmdet').hidden=!(hay||/[?&]maestro\b/.test(location.search)||CMT.on)};
+ const CMT={on:false,n:0,t:0};
+ $('#offst').addEventListener('click',()=>{const n=Date.now();if(n-CMT.t>4000)CMT.n=0;CMT.t=n;if(++CMT.n>=7){CMT.on=true;cmVer()}});
+ async function kdf(pw,salt,it){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+ async function wrap(raw,pw,pub){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=250000,k=await kdf(pw,salt,it);return{v:1,it,s:b64(salt),i:b64(iv),k:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw))),pub,cr:new Date().toISOString()}}
+ async function unwrap(m,pw){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(m.i)},await kdf(pw,ub64(m.s),m.it),ub64(m.k)))}
+ const impPriv=raw=>crypto.subtle.importKey('pkcs8',raw,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+ function bloquea(){if(MK.raw)MK.raw.fill(0);MK.raw=null;MK.priv=null;clearTimeout(MK.tm)}
+ const reloj=()=>{clearTimeout(MK.tm);MK.tm=setTimeout(()=>{bloquea();vista();mmsg('Se bloqueó por inactividad.')},300000)};
+ function vista(){const m=getMk();$('#cmreg').hidden=!!m;$('#cmlock').hidden=!m||!!MK.priv;$('#cmok').hidden=!MK.priv;if(MK.priv)panel()}
+ const FL=()=>{try{return JSON.parse(lsGet('morf.mkf'))||{n:0,u:0}}catch(e){return{n:0,u:0}}};
+ const dlf=(txt,name,tipo)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:tipo}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+ const okPw=(a,b)=>{if(a.length<12)return'La contraseña necesita al menos 12 caracteres.';if(/^(.)\1+$/.test(a))return'Esa contraseña es demasiado simple.';if(a!==b)return'Las contraseñas no coinciden.';return''};
+ $('#cmopen').onclick=()=>{if(!sub()){say('El control maestro necesita una conexión segura (https)');return}$('#p7').hidden=true;mmsg('');cmEl.hidden=false;vista()};
+ $('#cmclose').onclick=()=>{bloquea();['cmp0','cmp1','cmp2','cmn1','cmn2'].forEach(i=>$('#'+i).value='');$('#cmchgbox').hidden=true;cmEl.hidden=true;cmVer()};
+ $('#cmregb').onclick=async()=>{const pw=$('#cmp1').value,er=okPw(pw,$('#cmp2').value);if(er){mmsg(er);return}
+  mmsg('Registrando…');try{const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),raw=new Uint8Array(await crypto.subtle.exportKey('pkcs8',kp.privateKey)),j=await crypto.subtle.exportKey('jwk',kp.publicKey),m=await wrap(raw,pw,{kty:j.kty,crv:j.crv,x:j.x,y:j.y});
+   if(!lsSet('morf.mk',JSON.stringify(m))){mmsg('No pude guardar la clave en este dispositivo.');return}
+   MK.raw=raw;MK.priv=await impPriv(raw);$('#cmp1').value=$('#cmp2').value='';reloj();vista();mmsg('Contraseña registrada. Descarga un respaldo cifrado de la clave.');cmVer()}catch(e){mmsg('No pude registrar la clave.')}};
+ $('#cmin').onclick=async()=>{const m=getMk(),f=FL(),ahora=Date.now();if(!m)return;
+  if(f.u>ahora){mmsg('Espera '+Math.ceil((f.u-ahora)/1000)+' segundos antes de intentar otra vez.');return}
+  mmsg('Comprobando…');try{const raw=await unwrap(m,$('#cmp0').value);MK.raw=raw;MK.priv=await impPriv(raw);lsSet('morf.mkf',JSON.stringify({n:0,u:0}));$('#cmp0').value='';reloj();mmsg('');vista()}
+  catch(e){const n=f.n+1,esp=n>=5?Math.min(3600,30*Math.pow(2,n-5)):0;lsSet('morf.mkf',JSON.stringify({n,u:esp?ahora+esp*1000:0}));mmsg('Contraseña incorrecta.'+(esp?' Espera '+esp+' segundos.':''))}};
+ $('#cmt').onchange=()=>{const t=$('#cmt').value,v=$('#cmv');$('#cmvl').textContent=t==='1'?'Porcentaje':t==='2'?'Días de acceso':'(sin valor)';v.disabled=t==='3';v.max=t==='1'?100:3650;v.value=t==='1'?20:t==='2'?30:0};
+ const lista=()=>{try{const a=JSON.parse(lsGet('morf.mcodes'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+ function panel(){const a=lista(),d=a.filter(x=>x.t===1).length;$('#cmcnt').textContent=a.length?a.length+' emitidos ('+d+' de descuento, '+(a.length-d)+' de acceso).':'Todavía no has emitido códigos.';const j=getMk();$('#cmpub').value=j?'const LIC_PUB='+JSON.stringify(j.pub)+';':'';
+  const o=$('#cmout');o.innerHTML='';a.slice(-8).reverse().forEach(x=>{const d=document.createElement('div');d.className='cod';d.textContent=x.code;const b=document.createElement('div');b.className='chips';const c1=document.createElement('button'),c2=document.createElement('button');c1.textContent='Copiar código';c2.textContent='Copiar enlace';
+   c1.onclick=()=>cop(x.code);c2.onclick=()=>cop(location.origin+location.pathname+'?codigo='+x.code);b.append(c1,c2);const l=document.createElement('p');l.className='note';l.textContent=(x.t===1?x.v+'% de descuento':x.t===2?x.v+' días de acceso':'Acceso permanente')+(x.n?' · '+x.n:'')+(x.e?' · canjeable hasta '+fecha(EPO+x.e*DAY):'');o.append(l,d,b)})}
+ const cop=async t=>{try{await navigator.clipboard.writeText(t);mmsg('Copiado.')}catch(e){mmsg('No pude copiar; mantén pulsado el texto para copiarlo.')}};
+ $('#cmgen').onclick=async()=>{if(!MK.priv)return;reloj();const t=+$('#cmt').value,v=t===3?0:Math.round(+$('#cmv').value),q=Math.min(20,Math.max(1,Math.round(+$('#cmq').value||1))),ed=+$('#cme').value,n=$('#cmn').value.trim().slice(0,24);
+  if(t===1&&!(v>=1&&v<=100)){mmsg('El porcentaje va de 1 a 100.');return}if(t===2&&!(v>=1&&v<=3650)){mmsg('Los días van de 1 a 3650.');return}
+  const e=ed?dia(Date.now())+ed:0,a=lista();try{for(let i=0;i<q;i++){const pl=new Uint8Array(11);pl[0]=1;pl[1]=t;pl[2]=v>>8;pl[3]=v&255;pl[4]=e>>8;pl[5]=e&255;crypto.getRandomValues(pl.subarray(6));
+    const sg=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},MK.priv,pl)),all=new Uint8Array(75);all.set(pl);all.set(sg,11);
+    a.push({code:'MORF-'+b32e(all).match(/.{1,6}/g).join('-'),t,v,e,n,c:new Date().toISOString()})}
+   lsSet('morf.mcodes',JSON.stringify(a.slice(-500)));panel();mmsg('Listo: '+q+' código'+(q>1?'s':'')+'.')}catch(x){mmsg('No pude generar el código.')}};
+ $('#cmexp').onclick=()=>{const a=lista();if(!a.length){mmsg('No hay códigos para descargar.');return}const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
+  dlf('codigo,tipo,valor,canjeable_hasta,etiqueta,creado\n'+a.map(x=>[x.code,x.t===1?'descuento %':x.t===2?'acceso días':'acceso permanente',x.v,x.e?new Date(EPO+x.e*DAY).toISOString().slice(0,10):'',x.n,x.c].map(q).join(',')).join('\n'),'morf-codigos-'+stamp()+'.csv','text/csv')};
+ $('#cmcp').onclick=()=>cop($('#cmpub').value);
+ $('#cmbk').onclick=()=>{const m=getMk();if(!m)return;dlf(JSON.stringify({app:'morf-maestra',...m}),'morf-clave-maestra-'+stamp()+'.json','application/json');mmsg('Respaldo descargado. Sigue protegido por tu contraseña.')};
+ $('#cmrest').onclick=()=>{$('#cmfile').value='';$('#cmfile').click()};
+ $('#cmfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(x){mmsg('No pude leer ese archivo.');return}
+  if(!j||j.app!=='morf-maestra'||j.v!==1||typeof j.s!=='string'||typeof j.i!=='string'||typeof j.k!=='string'||!j.pub||j.k.length>4000||!(j.it>=100000&&j.it<=2000000)){mmsg('Ese archivo no es un respaldo de la clave maestra.');return}
+  if(getMk()&&!confirm('Esto reemplaza la clave maestra de este dispositivo. ¿Continuar?'))return;
+  const{app,...m}=j;lsSet('morf.mk',JSON.stringify(m));bloquea();vista();cmVer();mmsg('Clave restaurada. Entra con su contraseña.')};
+ $('#cmchg').onclick=()=>{$('#cmchgbox').hidden=!$('#cmchgbox').hidden};
+ $('#cmchgok').onclick=async()=>{if(!MK.raw)return;const er=okPw($('#cmn1').value,$('#cmn2').value);if(er){mmsg(er);return}const m=getMk();try{lsSet('morf.mk',JSON.stringify(await wrap(MK.raw,$('#cmn1').value,m.pub)));$('#cmn1').value=$('#cmn2').value='';$('#cmchgbox').hidden=true;mmsg('Contraseña cambiada. Descarga un respaldo nuevo.')}catch(x){mmsg('No pude cambiarla.')}};
+ $('#cmdel').onclick=()=>{if(!confirm('Esto borra la clave maestra y la lista de códigos de este dispositivo. Los códigos ya emitidos dejarán de poder generarse otra vez y no se pueden recuperar sin un respaldo. ¿Borrar?'))return;try{localStorage.removeItem('morf.mk');localStorage.removeItem('morf.mcodes');localStorage.removeItem('morf.mkf')}catch(e){}bloquea();vista();cmVer();mmsg('Clave borrada.')};
+ cmEl.addEventListener('pointerdown',()=>{if(MK.priv)reloj()});
+ cmVer();
+ return{SAFE,showAck,datos,acceso:()=>estadoLic().acceso,licencia:getLic,verificar:verCodigo}})();
 </script>
 </body>
 </html>
